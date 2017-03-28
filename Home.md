@@ -44,7 +44,7 @@ Version 0.1.x of TA-asngen is compatible with:
 
 ##### Fixed issues
 
-Version 0.1.0 of TA-asngen fixes the following issues:
+Version 0.1.1 of TA-asngen fixes the following issues:
 
 - None
 
