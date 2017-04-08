@@ -26,6 +26,8 @@ N.B. A custom search command was used rather than a scripted input so as to work
 - Installation
 - Configuration
 
+### USAGE
+
 ---
 
 ### OVERVIEW
@@ -44,9 +46,11 @@ Version 0.1.x of TA-asngen is compatible with:
 
 ##### Fixed issues
 
-Version 0.1.1 of TA-asngen fixes the following issues:
+Version 0.1.2 of TA-asngen fixes the following issues:
 
-- None
+- Characters in autonomous system names that cannot be converted to UTF-8 are discarded
+- Proxy bug (Thanks Katerina: https://github.com/doksu/TA-asngen/issues/3)
+- Matches longest network mask
 
 ##### Known issues
 
@@ -87,6 +91,10 @@ If the maximum size of static lookup files has not yet been increased from the d
     [lookup]
     max_memtable_bytes=20000000
 
+#### ASN Matches
+
+MaxMind provides the hierarchy of networks in their database. Generally we wish to know only the longest match and so the 'asn' lookup's default behaviour (as of v0.1.2) is to provide only the longest CIDR mask match. If you wish to see more, change the 'asn' lookup's 'max_matches' value in transforms.conf.
+
 #### Proxy
 
 If use of a proxy is required, please click 'Manage Apps' under the app menu, find TA-asnlookup and click 'Set up', then fill in the details. e.g: https://proxy.example.com:3128
@@ -98,3 +106,9 @@ Run the following search to initially populate the asn lookup:
     | asngen | table ip asn autonomous_system | outputlookup asn
 
 The lookup will automatically update itself each morning.
+
+### USAGE
+
+The 'asn' lookup matches the longest CIDR mask for a given IPv4 address and can be used in the same way as any other lookup:
+
+    | stats count | eval src_ip="1.233.22.21" | lookup asn ip AS src_ip
