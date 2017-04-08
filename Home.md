@@ -111,4 +111,4 @@ The lookup will automatically update itself each morning.
 
 The 'asn' lookup matches the longest CIDR mask for a given IPv4 address and can be used in the same way as any other lookup:
 
-    | stats count | eval src_ip="1.233.22.21" | lookup asn ip AS src_ip
+    ... | lookup asn ip AS <your_ip_field>
