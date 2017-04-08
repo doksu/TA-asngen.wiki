@@ -6,7 +6,7 @@ This app provides a generating command `asngen`, which downloads MaxMind's ASN d
 
 TA-asngen has a scheduled search which automatically updates the 'asn' lookup daily. It's a standard csv lookup and can be used like so:
 
-    ... | lookup asn ip AS src_ip
+    ... | lookup asn ip AS <your_ip_field>
 
 Be aware that the app automatically blacklists replication of the asn lookup to indexers in the search bundle (distsearch.conf), as it's typically around 13MB in size.
 
