@@ -112,6 +112,6 @@ The lookup will automatically update itself each morning.
 
 ### USAGE
 
-The 'asn' lookup matches the longest CIDR mask for a given IPv4 address and can be used in the same way as any other lookup:
+The 'asn' lookup matches the longest CIDR mask for a given IPv4 address and can be used in the same way as any other lookup, however we recommend use of the local=t argument:
 
-    ... | lookup asn ip AS <your_ip_field>
+    ... | lookup local=t asn ip AS <your_ip_field>
