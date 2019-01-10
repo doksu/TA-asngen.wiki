@@ -2,7 +2,7 @@
 
 ASN Lookup Generator for Splunk
 
-This app provides a generating command `asngen`, which downloads MaxMind's ASN database (http://dev.maxmind.com/geoip/legacy/geolite/), unzips the contents (in memory) and outputs a table of the results that can be easily put into a lookup. N.B. To the best of our knowledge, CIDR-based lookups in Splunk do not support IPv6 (https://answers.splunk.com/answers/474542/feature-request-cidr-matching-for-ipv6-in-search.html) and so the `asngen` command does not output the IPv6 autonomous systems even though provided by MaxMind.
+This app provides a generating command `asngen`, which downloads MaxMind's ASN database (http://dev.maxmind.com/geoip/legacy/geolite/), unzips the contents (in memory) and outputs a table of the results that can be easily put into a lookup. To the best of our knowledge, CIDR-based lookups in Splunk do not support IPv6 (https://answers.splunk.com/answers/474542/feature-request-cidr-matching-for-ipv6-in-search.html) and so the `asngen` command does not output the IPv6 autonomous systems even though provided by MaxMind.
 
 TA-asngen has a scheduled search which automatically updates the 'asn' lookup daily. It's a standard csv lookup and can be used like so:
 
