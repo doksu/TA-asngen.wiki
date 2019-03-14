@@ -92,7 +92,7 @@ Install this app on your search head/s as you would with any other app, then res
 If the maximum size of static lookup files has not yet been increased from the default in your environment, you will need to do so by adding a stanza such as this to limits.conf on your search head/s:
 
     [lookup]
-    max_memtable_bytes=20000000
+    max_memtable_bytes=30000000
 
 #### ASN Matches
 
