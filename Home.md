@@ -2,7 +2,7 @@
 
 ASN Lookup Generator for Splunk
 
-This app provides a generating command `asngen`, which downloads MaxMind's ASN database (http://dev.maxmind.com/geoip/legacy/geolite/), unzips the contents (in memory) and outputs a table of the results that can be easily put into a lookup. To the best of our knowledge, CIDR-based lookups in Splunk do not support IPv6 (https://answers.splunk.com/answers/474542/feature-request-cidr-matching-for-ipv6-in-search.html) and so the `asngen` command does not output the IPv6 autonomous systems even though provided by MaxMind.
+This app provides a generating command `asngen`, which downloads MaxMind's ASN database (https://dev.maxmind.com/geoip/geoip2/geolite2-asn-csv-database/), unzips the contents (in memory) and outputs a table of the results that can be easily put into a lookup. To the best of our knowledge, CIDR-based lookups in Splunk do not support IPv6 (https://answers.splunk.com/answers/474542/feature-request-cidr-matching-for-ipv6-in-search.html) and so the `asngen` command does not output the IPv6 autonomous systems even though provided by MaxMind.
 
 TA-asngen has a scheduled search which automatically updates the 'asn' lookup daily. It's a standard csv lookup and can be used like so:
 
@@ -36,7 +36,7 @@ N.B. A custom search command was used rather than a scripted input so as to work
 
 ##### About this release
 
-Version 1.0.x of TA-asngen is compatible with:
+Version 1.1.x of TA-asngen is compatible with:
 
 | Splunk Enterprise versions | 6.3+ |
 | --- | --- |
@@ -45,6 +45,9 @@ Version 1.0.x of TA-asngen is compatible with:
 | Lookup file changes | None |
 
 ##### Fixed issues
+
+Version 1.1.0 of TA-asngen fixes the following issues:
+- MaxMind recently changed the way they provide this lookup, making a free license key a requirement (https://blog.maxmind.com/2019/12/18/significant-changes-to-accessing-and-using-geolite2-databases/). Big thanks to Kurt Keller who provided the update to this app to support the new subscription-based model (https://github.com/doksu/TA-asngen/pull/14).
 
 Version 1.0.0 of TA-asngen fixes the following issues:
 - New MaxMind URL and file format supported (Thanks Nicolas Rofort for raising the issue and providing a patch: https://github.com/doksu/TA-asngen/issues/5)
@@ -97,6 +100,10 @@ If the maximum size of static lookup files has not yet been increased from the d
 #### ASN Matches
 
 MaxMind provides the hierarchy of networks in their database. Generally we wish to know only the longest match and so the 'asn' lookup's default behaviour (as of v0.1.2) is to provide only the longest CIDR mask match. If you wish to see more, change the 'asn' lookup's 'max_matches' value in transforms.conf.
+
+#### License Key
+
+You must create a free MaxMind account (https://www.maxmind.com/en/geolite2/signup), generate a free license key, then configure it in the app before use. To configure the license key in the app, please click 'Manage Apps' under the app menu in Splunk, find TA-asnlookup and click 'Set up', then fill in the details.
 
 #### Proxy
 
